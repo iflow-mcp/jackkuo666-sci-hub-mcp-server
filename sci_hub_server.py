@@ -17,8 +17,8 @@ async def search_scihub_by_doi(doi: str) -> Dict[str, Any]:
     Search for a paper on Sci-Hub using its DOI (Digital Object Identifier).
 
     Args:
-        doi (str): The Digital Object Identifier of the paper, a unique alphanumeric string 
-             that identifies academic, professional, and scientific content 
+        doi (str): The Digital Object Identifier of the paper, a unique alphanumeric string
+             that identifies academic, professional, and scientific content
              (e.g., "10.1038/nature09492").
 
     Returns:
@@ -70,7 +70,7 @@ async def search_scihub_by_keyword(keyword: str, num_results: int = 10) -> List[
     Args:
         keyword (str): The keyword or search term to use for finding relevant papers.
                  Can be a subject, concept, or any term related to the research area.
-        num_results (int, optional): Maximum number of search results to return. 
+        num_results (int, optional): Maximum number of search results to return.
                       Defaults to 10. Higher values may increase search time.
 
     Returns:
@@ -139,7 +139,7 @@ async def get_paper_metadata(doi: str) -> Dict[str, Any]:
     try:
         # First search for the paper by DOI
         paper_info = await asyncio.to_thread(search_paper_by_doi, doi)
-        
+
         if paper_info.get('status') == 'success':
             # Extract and return metadata
             return {
@@ -155,7 +155,10 @@ async def get_paper_metadata(doi: str) -> Dict[str, Any]:
     except Exception as e:
         return {"error": f"An error occurred while getting metadata: {str(e)}"}
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the MCP server"""
     logging.info("Starting Sci-Hub MCP Server")
-    # Initialize and run the server
     mcp.run(transport='stdio')
+
+if __name__ == "__main__":
+    main()
